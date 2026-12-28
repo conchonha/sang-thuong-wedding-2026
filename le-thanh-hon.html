@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lễ Thành Hôn | Bá Sang &amp; Kiều Thương</title>
+  <meta name="description" content="Ảnh và video Lễ Thành Hôn của Bá Sang và Kiều Thương, ngày 20.12.2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://conchonha.github.io/sang-thuong-wedding-2026/le-thanh-hon.html">
+  <meta property="og:title" content="Lễ Thành Hôn | Bá Sang &amp; Kiều Thương">
+  <meta property="og:image" content="https://conchonha.github.io/sang-thuong-wedding-2026/assets/images/le-thanh-hon-bia.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/anh-le.css?v=1">
+  <style>
+    :root {
+      --chinh: #8a0d18;
+      --toi: #200a0c;
+      --nhan: #a8121f;
+      --nhan-dam: #6f0a13;
+      --phu: #f3d79c;
+      --nen: #f8f5f5;
+      --chu: #2d1517;
+      --chu-nhat: #75585a;
+      --vien: #e2d3d4;
+      --cho: #eadddd;
+    }
+  </style>
+</head>
+<body>
+  <section class="bia">
+    <div class="bia-chu">
+      <a href="index.html">Về trang thiệp cưới</a>
+      <div>
+        <h1>Lễ Thành Hôn</h1>
+        <p class="bia-ten">Bá Sang &amp; Kiều Thương</p>
+        <p class="bia-ngay">20.12.2026, tư gia nhà trai, Đà Nẵng</p>
+      </div>
+    </div>
+    <div class="bia-anh"><img src="assets/images/le-thanh-hon-bia.jpg" alt="Cô dâu giơ cao bó hoa bên chú rể khi về tới nhà trai, hai họ vỗ tay chào đón" fetchpriority="high"></div>
+  </section>
+
+  <nav class="muc" aria-label="Các phần của buổi lễ"></nav>
+  <main>
+    <section class="chuong" id="video">
+      <header><h2>Video</h2><p>6 phút 1 giây</p></header>
+      <div class="phim"><button><img src="assets/images/le-thanh-hon-video.jpg" alt=""><span>▶ Xem video Lễ Thành Hôn</span></button></div>
+    </section>
+  </main>
+  <footer><p>Cảm ơn gia đình và bạn bè đã có mặt trong ngày vui.</p><a href="le-nap-tai.html">Xem ảnh Lễ Nạp Tài</a><a href="#">Lên đầu trang</a></footer>
+
+  <dialog aria-label="Xem ảnh">
+    <div class="thanh">
+      <p><span id="so"></span><small id="tt" role="status"></small></p>
+      <a class="nut" id="tai" download>Tải ảnh</a>
+      <button class="nut" id="dong">Đóng</button>
+    </div>
+    <div class="khung">
+      <img id="anh" alt="" draggable="false">
+      <button class="nut chuyen" id="truoc" aria-label="Ảnh trước">‹</button>
+      <button class="nut chuyen" id="sau" aria-label="Ảnh sau">›</button>
+    </div>
+  </dialog>
+
+  <script>
+    window.TRANG = {
+      ten: 'Lễ Thành Hôn',
+      nho: 'le-thanh-hon-thumbnail/',
+      net: 'le-thanh-hon-2000px/',
+      goc: 'le-thanh-hon/', // ảnh gốc, tải khi phóng to; đổi thành địa chỉ kho ảnh khi đưa lên mạng
+      youtube: 'dzmklCDrWu4', // phần sau "v=" hoặc "youtu.be/" trong link YouTube
+      // Mỗi phần bắt đầu từ ảnh ghi ở "tu"; sửa tên hoặc ảnh bắt đầu tại đây
+      chuong: [
+        { id: 'truoc-gio', ten: 'Trước giờ đón dâu', tu: 'BINN4341.jpg' },
+        { id: 'don-dau', ten: 'Đón dâu', tu: 'BINN4487.jpg' },
+        { id: 'ruoc-dau', ten: 'Rước dâu về nhà', tu: 'BINN4727.jpg' },
+        { id: 'gia-tien', ten: 'Lễ gia tiên', tu: 'BINN4908.jpg' },
+        { id: 'co-dau-chu-re', ten: 'Cô dâu chú rể', tu: 'BINN5274.jpg' },
+        { id: 'don-khach', ten: 'Đón khách', tu: 'BINN5607.jpg' },
+        { id: 'hon-le', ten: 'Hôn lễ', tu: 'BINN5798.jpg' },
+        { id: 'chung-vui', ten: 'Chung vui', tu: 'BINN6018.jpg' },
+      ],
+    };
+  </script>
+  <script src="js/le-thanh-hon-images.js?v=1"></script>
+  <script src="js/anh-le.js?v=3"></script>
+</body>
+</html>

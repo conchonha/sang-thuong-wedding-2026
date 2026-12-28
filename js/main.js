@@ -1251,7 +1251,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let lbHighResLoader = null;
 
   function getHighResPath(webPath) {
-    return webPath.replace('anh-cuoi-web/', 'anh-cuoi/');
+    return webPath.replace('anh-cuoi-thumbnail/', 'anh-cuoi/');
   }
 
   function updateAdjacentSlides() {
