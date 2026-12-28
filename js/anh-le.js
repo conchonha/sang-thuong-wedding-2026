@@ -73,9 +73,10 @@ const taiNet = () => {
   tt.textContent = 'Đang tải ảnh nét…';
   thayAnh(NET + anhs[i][0], () => { muc = 'net'; tt.textContent = 'Ảnh nét'; }, () => { tt.textContent = 'Chưa tải được ảnh nét'; });
 };
+const linkGoc = f => GOC.findLast(g => g.tu <= f).kho + f;
 const taiGoc = () => {
   if (muc === 'goc' || muc === 'dang-goc' || muc === 'khong-goc') return;
-  const daNet = muc === 'net', url = GOC + anhs[i][0];
+  const daNet = muc === 'net', url = linkGoc(anhs[i][0]);
   muc = 'dang-goc'; tt.textContent = 'Đang tải ảnh gốc…';
   thayAnh(url, () => { muc = 'goc'; tt.textContent = 'Ảnh gốc'; $('#tai').href = url; $('#tai').textContent = 'Tải ảnh gốc'; },
     () => { muc = 'khong-goc'; if (daNet) tt.textContent = 'Ảnh nét'; else taiNetSauLoi(); });

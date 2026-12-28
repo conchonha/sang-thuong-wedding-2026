@@ -67,10 +67,15 @@
   <script>
     window.TRANG = {
       ten: 'Lễ Nạp Tài',
-      // Ảnh nằm ở repo github.com/conchonha/asset-anh-cuoi
+      // Ảnh nằm ở các repo github.com/conchonha/asset-anh-cuoi, -2, -3, -4
       nho: 'https://raw.githubusercontent.com/conchonha/asset-anh-cuoi/master/le-nap-tai-thumbnail/',
       net: 'https://raw.githubusercontent.com/conchonha/asset-anh-cuoi/master/le-nap-tai-2000px/',
-      goc: 'https://raw.githubusercontent.com/conchonha/asset-anh-cuoi/master/le-nap-tai/', // tải khi phóng to
+      // Ảnh gốc, tải khi phóng to. Chia ra nhiều repo: từ ảnh "tu" trở đi lấy ở "kho"
+      goc: [
+        { tu: 'JAG04652.jpg', kho: 'https://raw.githubusercontent.com/conchonha/asset-anh-cuoi-2/master/le-nap-tai/' },
+        { tu: 'JAG05219.jpg', kho: 'https://raw.githubusercontent.com/conchonha/asset-anh-cuoi-3/master/le-nap-tai/' },
+        { tu: 'JAG05906.jpg', kho: 'https://raw.githubusercontent.com/conchonha/asset-anh-cuoi/master/le-nap-tai/' },
+      ],
       youtube: 'mZmsWaBkMa8', // phần sau "v=" hoặc "youtu.be/" trong link YouTube
       // Mỗi phần bắt đầu từ ảnh ghi ở "tu"; sửa tên hoặc ảnh bắt đầu tại đây
       chuong: [
@@ -84,6 +89,6 @@
     };
   </script>
   <script src="js/le-nap-tai-images.js?v=1"></script>
-  <script src="js/anh-le.js?v=4"></script>
+  <script src="js/anh-le.js?v=5"></script>
 </body>
 </html>
