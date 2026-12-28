@@ -70,18 +70,17 @@ const thayAnh = (url, xong, loi) => {
 // Ba mức: thumbnail (hiện ngay) → 2000px (khi mở) → ảnh gốc (chỉ khi phóng to)
 let muc = '';
 const taiNet = () => {
-  tt.textContent = 'Đang tải ảnh nét…';
-  thayAnh(NET + anhs[i][0], () => { muc = 'net'; tt.textContent = 'Ảnh nét'; }, () => { tt.textContent = 'Chưa tải được ảnh nét'; });
+  const xong = chu => { muc = 'net'; tt.textContent = chu; if (z > 1.2) taiGoc(); };
+  thayAnh(NET + anhs[i][0], () => xong('Ảnh nét'), () => xong('Chưa tải được ảnh nét'));
 };
 const linkGoc = f => GOC.findLast(g => g.tu <= f).kho + f;
 const taiGoc = () => {
-  if (muc === 'goc' || muc === 'dang-goc' || muc === 'khong-goc') return;
-  const daNet = muc === 'net', url = linkGoc(anhs[i][0]);
+  if (muc !== 'net') return;   // chờ ảnh nét hiện xong; taiNet sẽ gọi lại
+  const url = linkGoc(anhs[i][0]), chu = tt.textContent;
   muc = 'dang-goc'; tt.textContent = 'Đang tải ảnh gốc…';
   thayAnh(url, () => { muc = 'goc'; tt.textContent = 'Ảnh gốc'; $('#tai').href = url; $('#tai').textContent = 'Tải ảnh gốc'; },
-    () => { muc = 'khong-goc'; if (daNet) tt.textContent = 'Ảnh nét'; else taiNetSauLoi(); });
+    () => { muc = 'khong-goc'; tt.textContent = chu; });
 };
-const taiNetSauLoi = () => thayAnh(NET + anhs[i][0], () => { tt.textContent = 'Ảnh nét'; }, () => { tt.textContent = 'Chưa tải được ảnh nét'; });
 function mo(n) {
   huyTai();
   i = (n + anhs.length) % anhs.length;
