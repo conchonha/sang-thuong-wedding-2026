@@ -78,7 +78,7 @@ const taiGoc = () => {
   if (muc !== 'net') return;   // chờ ảnh nét hiện xong; taiNet sẽ gọi lại
   const url = linkGoc(anhs[i][0]), chu = tt.textContent;
   muc = 'dang-goc'; tt.textContent = 'Đang tải ảnh gốc…';
-  thayAnh(url, () => { muc = 'goc'; tt.textContent = 'Ảnh gốc'; $('#tai').href = url; $('#tai').textContent = 'Tải ảnh gốc'; },
+  thayAnh(url, () => { muc = 'goc'; tt.textContent = 'Ảnh gốc'; },
     () => { muc = 'khong-goc'; tt.textContent = chu; });
 };
 function mo(n) {
@@ -88,7 +88,7 @@ function mo(n) {
   z = 1; x = y = 0; ve();
   anh.src = NHO + f; anh.alt = `Ảnh ${i + 1}`;
   $('#so').textContent = `${i + 1} / ${anhs.length}`;
-  $('#tai').href = NET + f; $('#tai').textContent = 'Tải ảnh';
+  $('#tai').href = linkGoc(f);   // nút tải luôn lấy ảnh gốc
   muc = ''; tt.textContent = 'Đang tải ảnh nét…';
   cho = setTimeout(taiNet, 200);   // chờ một nhịp để lướt nhanh không tải thừa
   for (const d of [1, -1]) new Image().src = NHO + anhs[(i + d + anhs.length) % anhs.length][0];
@@ -97,7 +97,7 @@ main.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if
 // Ảnh ở tên miền khác nên thuộc tính download không có tác dụng: tải về rồi lưu
 $('#tai').onclick = async e => {
   e.preventDefault();
-  const nut = e.currentTarget, url = nut.href, chu = nut.textContent;
+  const nut = e.currentTarget, url = nut.href;
   if (nut.dataset.dang) return;
   nut.dataset.dang = '1'; nut.textContent = 'Đang tải…';
   try {
@@ -107,7 +107,7 @@ $('#tai').onclick = async e => {
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   } catch { location.href = url; }
   delete nut.dataset.dang;
-  if (nut.textContent === 'Đang tải…') nut.textContent = nut.href === url ? chu : 'Tải ảnh';
+  nut.textContent = 'Tải ảnh gốc';
 };
 $('#dong').onclick = () => dlg.close();
 $('#truoc').onclick = () => mo(i - 1);
