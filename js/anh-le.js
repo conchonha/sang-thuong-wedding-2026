@@ -21,6 +21,14 @@ CHUONG.forEach((c, k) => {
   }</div></section>`);
 });
 
+// Kho ảnh có thể tạm chặn khi quá đông: thử tải lại thumbnail lỗi, tối đa 3 lần
+main.addEventListener('error', e => {
+  const im = e.target, n = +(im.dataset.thu ?? 0);
+  if (im.tagName !== 'IMG' || !im.closest('.luoi') || n >= 3) return;
+  im.dataset.thu = n + 1;
+  setTimeout(() => { im.src = im.src; }, 4000 * (n + 1));
+}, true);
+
 // Đánh dấu chương đang xem
 const secs = [...document.querySelectorAll('.chuong')];
 let dangXem;
@@ -86,6 +94,21 @@ function mo(n) {
   for (const d of [1, -1]) new Image().src = NHO + anhs[(i + d + anhs.length) % anhs.length][0];
 }
 main.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { dlg.showModal(); document.body.style.overflow = 'hidden'; mo(+b.dataset.i); } });
+// Ảnh ở tên miền khác nên thuộc tính download không có tác dụng: tải về rồi lưu
+$('#tai').onclick = async e => {
+  e.preventDefault();
+  const nut = e.currentTarget, url = nut.href, chu = nut.textContent;
+  if (nut.dataset.dang) return;
+  nut.dataset.dang = '1'; nut.textContent = 'Đang tải…';
+  try {
+    const r = await fetch(url); if (!r.ok) throw 0;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(await r.blob()); a.download = url.split('/').pop(); a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch { location.href = url; }
+  delete nut.dataset.dang;
+  if (nut.textContent === 'Đang tải…') nut.textContent = nut.href === url ? chu : 'Tải ảnh';
+};
 $('#dong').onclick = () => dlg.close();
 $('#truoc').onclick = () => mo(i - 1);
 $('#sau').onclick = () => mo(i + 1);
